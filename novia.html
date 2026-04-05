@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Puedo ser tu novia? ❤️</title>
+<style>
+body{margin:0;height:100vh;font-family:Arial,sans-serif;display:flex;justify-content:center;align-items:center;overflow:hidden;background:linear-gradient(135deg,#ff4d6d,#ff758f);}
+.roses{position:fixed;width:100%;height:100%;pointer-events:none;z-index:1;}
+.rose{position:absolute;top:-10px;font-size:22px;opacity:.8;animation:fall linear forwards;}
+@keyframes fall{to{transform:translateY(100vh);opacity:0}}
+.container{display:none;position:absolute;z-index:2;text-align:center;}
+.active{display:block;}
+.card{width:420px;height:420px;background:#fff;position:relative;transform:rotate(-45deg);margin:auto;border-radius:25px;}
+.card::before,.card::after{content:"";width:420px;height:420px;background:#fff;border-radius:50%;position:absolute;}
+.card::before{top:-210px;left:0;}.card::after{left:210px;top:0;}
+.content{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(45deg);width:300px;text-align:center;z-index:10;}
+.carta{width:380px;min-height:500px;padding:30px 25px;background:#fffdf5;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,.3);text-align:left;font-family:Georgia,serif;line-height:1.7;color:#333;border:2px solid #f0e6d2;}
+.carta h1{text-align:center;color:#cc0033;margin-bottom:20px;font-size:28px;}
+.carta p{font-size:16px;margin:0;}
+h1{font-size:30px;color:#cc0033;}p{color:#444;font-size:17px;}
+.btn a{display:inline-block;margin:8px;padding:8px 20px;background:linear-gradient(145deg,#ff4d6d,#e63956);color:#fff;border-radius:8px;text-decoration:none;font-size:13px;font-weight:bold;transition:all .2s ease;box-shadow:0 5px 0 #b82c44;}
+.btn a:active{transform:translateY(5px);box-shadow:0 0 0 #b82c44;}.btn a:hover{filter:brightness(1.1);}
+#btn-random{position:relative;}.gif-img{max-width:170px;margin-bottom:10px;border-radius:12px;}
+@media(max-width:500px){.card{transform:scale(.75) rotate(-45deg)}}
+</style>
+</head>
+<body>
+<div class="roses" id="roses"></div>
+<div class="container active" id="pantalla1">
+<div class="card"><div class="content">
+<img src="https://media.tenor.com/Jloq3y4mk8kAAAAj/amor-love.gif" class="gif-img">
+<h1>¿Puedo ser tu novia? ❤️</h1>
+<div class="btn"><a href="#" onclick="mostrar('pantalla3')">Sí</a><a href="#" onclick="mostrar('pantalla2')">No</a></div>
+</div></div></div>
+<div class="container" id="pantalla2">
+<div class="card"><div class="content">
+<img src="https://media.tenor.com/zRE7Gy9leiYAAAAi/snoopy-cry.gif" class="gif-img">
+<h1>Anda… di que sí 🥺</h1>
+<div class="btn"><a href="#" onclick="mostrar('pantalla3')">Está bien</a><a id="btn-random" href="#">No</a></div>
+</div></div></div>
+<div class="container" id="pantalla3">
+<div class="card"><div class="content">
+<img src="https://media.tenor.com/uwhXxe8VQ_gAAAAm/snoopy.webp" class="gif-img">
+<h1>¡SÍÍ! 💖</h1>
+<div class="btn"><a href="#" onclick="mostrar('pantalla4')">Continuar</a></div>
+</div></div></div>
+<div class="container" id="pantalla4">
+<div class="card"><div class="content">
+<img src="https://media.tenor.com/oQ4nx-q7desAAAAi/snoopy-cute.gif" class="gif-img">
+<h1>Te amo mucho ❤️</h1>
+<p>Gracias por decir que sí ✨</p>
+<div class="btn"><a href="#" onclick="mostrar('pantalla5')">Leer carta 💌</a><a href="#" onclick="mostrar('pantalla1')">Cerrar</a></div>
+</div></div></div>
+<div class="container" id="pantalla5">
+<div class="card"><div class="content carta">
+<h1>💌 Para ti</h1>
+<p style="text-align: right; font-size: 14px; margin-top: -10px;">Arequipa, 26 de marzo de 2026</p>
+<p>
+Cariño, <br><br>
+Desde que llegaste a mi vida, cada día se ha vuelto más especial.  
+Me encanta tu forma de ser, la forma en que iluminas cualquier lugar, y cada momento que compartimos juntos.  
+Cada recuerdo contigo se guarda en mi corazón, y espero que sigamos creando muchísimos más.  
+<br><br>
+Prometo cuidarte, apoyarte en todo, hacerte feliz y estar a tu lado siempre, en los días buenos y los difíciles.  
+Gracias por ser tú, y por permitirme estar en tu vida ❤️
+<br><br>
+Con todo mi amor, <br>
+—Rosa
+</p>
+<div class="btn"><a href="#" onclick="mostrar('pantalla1')">Cerrar</a></div>
+</div></div></div>
+<script>
+function mostrar(id){
+document.querySelectorAll('.container').forEach(c=>c.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+const btn=document.getElementById('btn-random');
+if(btn&&!btn.dataset.added){btn.addEventListener('mouseenter',randomPos);btn.addEventListener('click',e=>{e.preventDefault();randomPos()});btn.dataset.added=true;}
+}
+function randomPos(){
+const btn=document.getElementById('btn-random');
+const cont=document.getElementById('pantalla2');
+btn.style.position='absolute';
+btn.style.left=Math.random()*(cont.clientWidth-btn.offsetWidth)+'px';
+btn.style.top=Math.random()*(cont.clientHeight-btn.offsetHeight)+'px';
+}
+function createRose(){
+const r=document.createElement("div");r.classList.add("rose");r.innerHTML="🌹";
+r.style.left=Math.random()*100+"vw";
+r.style.animationDuration=(4+Math.random()*3)+"s";
+document.getElementById("roses").appendChild(r);
+setTimeout(()=>r.remove(),7000);
+}
+setInterval(createRose,500);
+</script>
+</body>
+</html>
